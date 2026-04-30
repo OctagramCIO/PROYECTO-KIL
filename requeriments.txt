@@ -1,0 +1,12 @@
+psutil
+tkinter
+
+**🛠️ Explicación**
+- psutil → Necesario para el monitoreo de procesos.
+
+- tkinter → Usado para las ventanas emergentes de alerta.
+(En la mayoría de instalaciones de Python ya viene incluido, pero lo dejamos listado para claridad).
+
+**🚀 Instalación rápida**
+- pip install -r requirements.txt
+Esto instalará todas las dependencias de golpe.

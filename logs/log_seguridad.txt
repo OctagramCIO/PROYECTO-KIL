@@ -1,0 +1,7 @@
+
+[2026-04-30 12:38:51] Escaneo de 127.0.0.1
+Puerto 21: CERRADO
+Puerto 22: CERRADO
+Puerto 80: CERRADO
+Puerto 443: CERRADO
+Puerto 3306: CERRADO
