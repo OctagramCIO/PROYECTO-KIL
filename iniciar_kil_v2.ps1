@@ -1,7 +1,15 @@
 ﻿# KIL v2 - Integracion incremental sobre la rama de desarrollo
 $ErrorActionPreference = "Stop"
 if ((git branch --show-current).Trim() -ne "desarrollo/kil-v2") { throw "Cambia primero a desarrollo/kil-v2" }
-if ((git status --porcelain).Trim()) { throw "Hay cambios sin guardar. Revisa git status antes de continuar." }
+$pendientes = @(git status --porcelain | Where-Object {
+    $_ -notmatch '^\s*M\s+iniciar_kil_v2\.ps1$'
+})
+
+if ($pendientes.Count -gt 0) {
+    throw "Hay otros cambios pendientes. Revisa git status."
+}
+
+Write-Host "Verificacion de Git completada."
 if (-not (Test-Path "src/seguridad_menu.py")) { throw "Ejecuta este script desde la raiz de PROYECTO-KIL" }
 Write-Host "Instalando nueva arquitectura sin borrar archivos originales..."
 New-Item -ItemType Directory -Force -Path "src/kil" | Out-Null
