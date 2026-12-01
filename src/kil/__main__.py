@@ -4,6 +4,7 @@ import logging
 from pathlib import Path
 
 from .core import list_processes, scan_local_ports
+from .detection import evaluate_ports
 
 PORTS = [21, 22, 80, 443, 3306]
 LOG_DIR = Path(__file__).resolve().parents[2] / "logs"
@@ -32,6 +33,14 @@ def main() -> None:
             for item in results:
                 print(f"{item.port}: {item.status}" + (f" ({item.detail})" if item.detail else ""))
             save_event("port_scan", [vars(item) for item in results])
+            findings = evaluate_ports(results)
+            for finding in findings:
+                print(f"[REVISAR] {finding.severity} | {finding.rule_id} | Puerto {finding.port}: {finding.description}")
+                print(f"  Recomendación: {finding.recommendation}")
+            if findings:
+                save_event("security_findings", [finding.to_record() for finding in findings])
+            else:
+                print("Sin hallazgos para las reglas configuradas.")
         elif option == "2":
             processes = list_processes()
             for item in processes:
